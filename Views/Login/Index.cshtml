@@ -1,0 +1,29 @@
+﻿@using InventoryManagementSystem.Resources
+@model InventoryManagementSystem.ViewModels.Invm0000ViewModel
+
+@section styles{
+
+}
+
+<body>
+    <div class="d-flex flex-column align-items-center">
+        <h2>@Invm001.PageTitle</h2>
+        @using (Html.BeginForm("Auth","Login", FormMethod.Post))
+        {
+            <div class="form-group">
+                <div>
+                    @Html.EditorFor(model => model.EmployeeId, new {id ="EmployeeId", @class="form-control", @maxlength ="100", @placeholder = Invm001.EmployeeId})
+                    @Html.ValidationMessageFor(model => model.EmployeeId,"",new { @class ="text-danger"})
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div>
+                    @Html.EditorFor(model => model.Password, new { id = "Password", @class = "form-control", @maxlength = "100", @placeholder = Invm001.Password })
+                    @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        }
+    </div>
+
+</body>
