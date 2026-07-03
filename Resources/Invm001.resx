@@ -121,7 +121,7 @@
     <value>Login</value>
   </data>
   <data name="EmployeeId" xml:space="preserve">
-    <value>Employee ID:</value>
+    <value>Employee ID</value>
   </data>
   <data name="ForgotPassword" xml:space="preserve">
     <value>Forgot Password</value>
@@ -130,6 +130,6 @@
     <value>Inventory Management</value>
   </data>
   <data name="Password" xml:space="preserve">
-    <value>Password:</value>
+    <value>Password</value>
   </data>
 </root>

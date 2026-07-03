@@ -17,7 +17,7 @@
             <div class="mb-3">
                 <div>
                     <label class="form-label">@Invm001.EmployeeId</label>
-                    @Html.TextBoxFor(model => model.EmployeeId, new {id ="EmployeeId", @class="form-control", @maxlength ="100", @placeholder = "Enter Employee Id"})
+                    @Html.TextBoxFor(model => model.EmployeeId, new {id = "EmployeeId", @class="form-control", @maxlength ="100", @placeholder = "Enter Employee Id"})
                     @Html.ValidationMessageFor(model => model.EmployeeId,"",new { @class ="text-danger"})
                 </div>
             </div>
@@ -31,7 +31,7 @@
             </div>
 
             <div class="d-flex justify-content-center">
-                <button type="submit" class="btn btn-primary" style="width:150px;">
+                <button type="button" class="btn btn-primary" id="btnLogin" style="width:150px;">
                     @Invm001.btnLogin
                 </button>
             </div>
@@ -41,3 +41,46 @@
         }
     </div>
 </div>
+@section Script {
+    <script>
+
+        $("#btnLogin").click(function () {
+            let fnLogin = Login();
+
+        });
+
+        function Login() {
+            let empId = $("#EmployeeId").val();
+            let password = $("#Password").val();
+
+
+            $.ajax({
+                url: '@Url.Action("Auth","Login")',
+                type: 'POST',
+                data: {
+                    empId: empId,
+                    password: password
+                },
+                success: function(response){
+                    console.log(response);
+
+                    if (response.success == true) {
+                        if (response.redirectUrl) {
+                            window.location.href = response.redirectUrl;
+                        }
+                    } 
+                    else {
+                        $("#modal-error").modal('show');
+                        $("#errorMessage").text(response.message);
+                        $("#Password").val('');
+                    }
+                },
+                error: function(){
+                    $("#modal-error").modal('show');
+                    $("#errorMessage").text('@Message.MSG0000');
+                    $("#Password").val('');
+                }
+            });
+        }
+    </script>
+}

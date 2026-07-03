@@ -151,7 +151,7 @@ namespace InventoryManagementSystem.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Cannot open Excel file. Please close..
+        ///   Looks up a localized string similar to {0} and {1} must not be empty..
         /// </summary>
         public static string MSG0010 {
             get {

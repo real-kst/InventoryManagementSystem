@@ -70,7 +70,7 @@ namespace InventoryManagementSystem.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Employee ID:.
+        ///   Looks up a localized string similar to Employee ID.
         /// </summary>
         public static string EmployeeId {
             get {
@@ -97,7 +97,7 @@ namespace InventoryManagementSystem.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Password:.
+        ///   Looks up a localized string similar to Password.
         /// </summary>
         public static string Password {
             get {

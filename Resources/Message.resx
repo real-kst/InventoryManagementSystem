@@ -148,7 +148,7 @@
     <value>Data was updated by someone. Please search new and update again.</value>
   </data>
   <data name="MSG0010" xml:space="preserve">
-    <value>Cannot open Excel file. Please close.</value>
+    <value>{0} and {1} must not be empty.</value>
   </data>
   <data name="MSG0011" xml:space="preserve">
     <value>{0} length must be between {2} and {1}.</value>
