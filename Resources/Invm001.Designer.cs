@@ -88,7 +88,7 @@ namespace InventoryManagementSystem.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Login.
+        ///   Looks up a localized string similar to Inventory Management.
         /// </summary>
         public static string PageTitle {
             get {

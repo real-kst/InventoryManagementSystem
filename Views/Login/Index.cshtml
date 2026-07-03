@@ -1,29 +1,43 @@
 ﻿@using InventoryManagementSystem.Resources
 @model InventoryManagementSystem.ViewModels.Invm0000ViewModel
-
-@section styles{
-
+@{
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
 }
 
-<body>
-    <div class="d-flex flex-column align-items-center">
-        <h2>@Invm001.PageTitle</h2>
+<div class="container-fluid page-signin-header p-a-2 text-sm-center bg-header mt-5">
+    <img src="~/Images/inventory.png"  height="60" style="vertical-align: middle; margin-right: 20px;" />
+    <h4 class="m-0" style="display: inline;">@Invm001.PageTitle</h4>
+</div>
+<div class="d-flex justify-content-center align-items-start mt-5">
+    <div style="width:350px">
         @using (Html.BeginForm("Auth","Login", FormMethod.Post))
         {
-            <div class="form-group">
+            @Html.ValidationSummary(true,"", new { @class ="text-danger"} )
+
+            <div class="mb-3">
                 <div>
-                    @Html.EditorFor(model => model.EmployeeId, new {id ="EmployeeId", @class="form-control", @maxlength ="100", @placeholder = Invm001.EmployeeId})
+                    <label class="form-label">@Invm001.EmployeeId</label>
+                    @Html.TextBoxFor(model => model.EmployeeId, new {id ="EmployeeId", @class="form-control", @maxlength ="100", @placeholder = "Enter Employee Id"})
                     @Html.ValidationMessageFor(model => model.EmployeeId,"",new { @class ="text-danger"})
                 </div>
             </div>
 
-            <div class="form-group">
+            <div class="mb-3">
                 <div>
-                    @Html.EditorFor(model => model.Password, new { id = "Password", @class = "form-control", @maxlength = "100", @placeholder = Invm001.Password })
+                    <label class="form-label">@Invm001.Password</label>
+                    @Html.TextBoxFor(model => model.Password, new { id = "Password", @class = "form-control", @maxlength = "100", @placeholder = "Enter Password" })
                     @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
                 </div>
             </div>
+
+            <div class="d-flex justify-content-center">
+                <button type="submit" class="btn btn-primary" style="width:150px;">
+                    @Invm001.btnLogin
+                </button>
+            </div>
+            <div class="d-flex justify-content-center mt-3">
+                <a href="">@Invm001.ForgotPassword</a>
+            </div>
         }
     </div>
-
-</body>
+</div>
